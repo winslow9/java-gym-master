@@ -17,12 +17,12 @@ public class Main {
             int choice = Integer.parseInt(scanner.nextLine());
 
             switch (choice) {
-                case 2:
+                case 1:
                     System.out.println("Напишите день прим. MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY");
                     DayOfWeek day = DayOfWeek.valueOf(scanner.nextLine());
                     System.out.println(timetable.getTrainingSessionsForDay(day));
                     break;
-                case 3:
+                case 2:
                     System.out.println("Напишите день прим. MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY");
                     day = DayOfWeek.valueOf(scanner.nextLine());
                     System.out.println("Во сколько часов? Прим: 14");
@@ -31,8 +31,8 @@ public class Main {
                     int minutes = Integer.parseInt(scanner.nextLine());
                     TimeOfDay timeOfDay = new TimeOfDay(hours, minutes);
                     System.out.println(timetable.getTrainingSessionsForDayAndTime(day, timeOfDay));
-                                        break;
-                case 4:
+                    break;
+                case 3:
                     System.out.println(timetable.getCountByCoaches(timetable));
                 case 0:
                     running = false;
@@ -45,9 +45,9 @@ public class Main {
 
     private static void showMenu() {
         System.out.println("Выберите действие:");
-        System.out.println("2 — Показать все занятия за день");
-        System.out.println("3 — Показать все занятия за день и время");
-        System.out.println("4 — Показать всех тренеров и количество их занятий");
+        System.out.println("1 — Показать все занятия за день");
+        System.out.println("2 — Показать все занятия за день и время");
+        System.out.println("3 — Показать всех тренеров и количество их занятий");
         System.out.println("0 — Завершить");
     }
 
@@ -68,6 +68,7 @@ public class Main {
         // Добавляем тренировки
         timetable.addNewTrainingSession(new TrainingSession(group1, coach1, DayOfWeek.MONDAY, new TimeOfDay(9, 0)));
         timetable.addNewTrainingSession(new TrainingSession(group2, coach2, DayOfWeek.MONDAY, new TimeOfDay(10, 0)));
+        timetable.addNewTrainingSession(new TrainingSession(group4, coach2, DayOfWeek.MONDAY, new TimeOfDay(10, 0)));
         timetable.addNewTrainingSession(new TrainingSession(group3, coach1, DayOfWeek.MONDAY, new TimeOfDay(18, 0)));
         timetable.addNewTrainingSession(new TrainingSession(group4, coach3, DayOfWeek.TUESDAY, new TimeOfDay(11, 0)));
         timetable.addNewTrainingSession(new TrainingSession(group1, coach2, DayOfWeek.TUESDAY, new TimeOfDay(16, 0)));

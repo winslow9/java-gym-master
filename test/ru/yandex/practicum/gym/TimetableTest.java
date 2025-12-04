@@ -26,7 +26,7 @@ public class TimetableTest {
         timetable.addNewTrainingSession(singleTrainingSession);
 
         Assertions.assertNotNull(timetable.getTrainingSessionsForDay(MONDAY));
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(THURSDAY));
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(THURSDAY).isEmpty());
     }
 
     @Test
@@ -63,7 +63,7 @@ public class TimetableTest {
         Assertions.assertEquals(20, timetable.getTrainingSessionsForDay(THURSDAY).lastEntry().getKey().getHours());
         Assertions.assertEquals(00, timetable.getTrainingSessionsForDay(THURSDAY).firstEntry().getKey().getMinutes());
         // Проверить, что за вторник не вернулось занятий
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY));
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).isEmpty());
     }
 
     @Test
@@ -97,12 +97,12 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY));
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.WEDNESDAY));
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY));
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.FRIDAY));
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.SATURDAY));
-        Assertions.assertNull(timetable.getTrainingSessionsForDay(DayOfWeek.SUNDAY));
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.SUNDAY).isEmpty());
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.SATURDAY).isEmpty());
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.FRIDAY).isEmpty());
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY).isEmpty());
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.WEDNESDAY).isEmpty());
+        Assertions.assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).isEmpty());
     }
 
     //Проверяем правильность подсчета тренеровок по дням
@@ -156,7 +156,7 @@ public class TimetableTest {
         timetable.addNewTrainingSession(singleTrainingSession);
 
         TimeOfDay wrongTimeOfDay = new TimeOfDay(14, 00);
-        Assertions.assertNull(timetable.getTrainingSessionsForDayAndTime(MONDAY, wrongTimeOfDay));
+        Assertions.assertTrue(timetable.getTrainingSessionsForDayAndTime(MONDAY, wrongTimeOfDay).isEmpty());
     }
 
     //Проверяем количество тренеровок у тренера 1

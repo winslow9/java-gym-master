@@ -1,13 +1,10 @@
 package ru.yandex.practicum.gym;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class Timetable {
 
-    private Map<DayOfWeek, TreeMap<TimeOfDay, ArrayList<TrainingSession>>> timetable = new HashMap<>();
+    private Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
         DayOfWeek day = trainingSession.getDayOfWeek();
@@ -15,27 +12,37 @@ public class Timetable {
         if (!timetable.containsKey(day)) {
             timetable.put(day, new TreeMap<>());
         }
-        TreeMap<TimeOfDay, ArrayList<TrainingSession>> daySchedule = timetable.get(day);
+        TreeMap<TimeOfDay, List<TrainingSession>> daySchedule = timetable.get(day);
         if (!daySchedule.containsKey(time)) {
             daySchedule.put(time, new ArrayList<>());
         }
         daySchedule.get(time).add(trainingSession);
     }
 
-    public TreeMap<TimeOfDay, ArrayList<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
-        return timetable.get(dayOfWeek);
+    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
+        TreeMap<TimeOfDay, List<TrainingSession>> trainingsForDay = timetable.get(dayOfWeek);
+        if (trainingsForDay == null) {
+            return new TreeMap<>();
+        }
+
+        return trainingsForDay;
     }
 
-    public ArrayList<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
-        return timetable.get(dayOfWeek).get(timeOfDay);
+    public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
+        List<TrainingSession> trainingsForDay = timetable.get(dayOfWeek).get(timeOfDay);
+        if (trainingsForDay == null) {
+            return new ArrayList<>();
+        }
+
+        return trainingsForDay;
     }
 
     public Map<Coach, Integer> getCountByCoaches(Timetable timetable) {
         Map<Coach, Integer> notSortedMap = new HashMap<>();
 
         //Наполнение несортированного списка
-        for (TreeMap<TimeOfDay, ArrayList<TrainingSession>> daySchedule : timetable.timetable.values()) {
-            for (ArrayList<TrainingSession> sessions : daySchedule.values()) {
+        for (TreeMap<TimeOfDay, List<TrainingSession>> daySchedule : timetable.timetable.values()) {
+            for (List<TrainingSession> sessions : daySchedule.values()) {
                 for (TrainingSession session : sessions) {
                     Coach coach = session.getCoach();
                     notSortedMap.put(coach, notSortedMap.getOrDefault(coach, 0) + 1);

@@ -1,6 +1,9 @@
 package ru.yandex.practicum.gym;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class Timetable {
 
@@ -9,11 +12,11 @@ public class Timetable {
     public void addNewTrainingSession(TrainingSession trainingSession) {
         DayOfWeek day = trainingSession.getDayOfWeek();
         TimeOfDay time = trainingSession.getTimeOfDay();
-        if (!timetable.containsKey(day)){
+        if (!timetable.containsKey(day)) {
             timetable.put(day, new TreeMap<>());
         }
         TreeMap<TimeOfDay, ArrayList<TrainingSession>> daySchedule = timetable.get(day);
-        if (!daySchedule.containsKey(time)){
+        if (!daySchedule.containsKey(time)) {
             daySchedule.put(time, new ArrayList<>());
         }
         daySchedule.get(time).add(trainingSession);

@@ -45,7 +45,7 @@ public class Coach {
     @Override
     public String toString() {
         return "Coach{" +
-                surname +  name +  middleName +
+                surname + name + middleName +
                 '}';
     }
 }

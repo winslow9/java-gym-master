@@ -2,10 +2,9 @@ package ru.yandex.practicum.gym;
 
 import org.junit.Test;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.DisplayName;
 
-import java.util.*;
-import java.util.function.BooleanSupplier;
+import java.util.ArrayList;
+import java.util.List;
 
 import static ru.yandex.practicum.gym.DayOfWeek.MONDAY;
 import static ru.yandex.practicum.gym.DayOfWeek.THURSDAY;
@@ -55,7 +54,7 @@ public class TimetableTest {
         timetable.addNewTrainingSession(saturdayChildTrainingSession);
 
         // Проверить, что за понедельник вернулось одно занятие
-        int mondaySessionsCount =  timetable.getTrainingSessionsForDay(MONDAY).size();
+        int mondaySessionsCount = timetable.getTrainingSessionsForDay(MONDAY).size();
         Assertions.assertEquals(1, mondaySessionsCount);
         // Проверить, что за четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00
         Assertions.assertEquals(2, timetable.getTrainingSessionsForDay(THURSDAY).size());
@@ -108,7 +107,7 @@ public class TimetableTest {
 
     //Проверяем правильность подсчета тренеровок по дням
     @Test
-    public void testRightSessionCountingByDay(){
+    public void testRightSessionCountingByDay() {
         Timetable timetable = new Timetable();
         // Создаем тестовые данные
         Coach coach1 = new Coach("Иванов", "Иван", "Иванович");
@@ -162,7 +161,7 @@ public class TimetableTest {
 
     //Проверяем количество тренеровок у тренера 1
     @Test
-    public void testGetCountByCoach1(){
+    public void testGetCountByCoach1() {
         Timetable timetable = new Timetable();
         // Создаем тестовые данные
         Coach coach1 = new Coach("Иванов", "Иван", "Иванович");
@@ -192,7 +191,7 @@ public class TimetableTest {
 
     //Проверяем количество тренеровок у тренера 4
     @Test
-    public void testGetCountByCoach4(){
+    public void testGetCountByCoach4() {
         Timetable timetable = new Timetable();
         // Создаем тестовые данные
         Coach coach1 = new Coach("Иванов", "Иван", "Иванович");
@@ -223,7 +222,7 @@ public class TimetableTest {
 
     //Проверяем что тренер 5 не попал в TreeMap
     @Test
-    public void testGetCountByCoach5(){
+    public void testGetCountByCoach5() {
         Timetable timetable = new Timetable();
         // Создаем тестовые данные
         Coach coach1 = new Coach("Иванов", "Иван", "Иванович");
@@ -250,7 +249,7 @@ public class TimetableTest {
         timetable.addNewTrainingSession(new TrainingSession(group2, coach4, DayOfWeek.SUNDAY, new TimeOfDay(11, 0)));
 
         List<Coach> onlyCoaches = new ArrayList<>();
-        for (Coach c : timetable.getCountByCoaches(timetable).keySet()){
+        for (Coach c : timetable.getCountByCoaches(timetable).keySet()) {
             onlyCoaches.add(c);
         }
         Assertions.assertFalse(onlyCoaches.contains(coach5));
